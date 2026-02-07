@@ -7,6 +7,7 @@ import Animated, {
   interpolate,
   useAnimatedStyle,
   withTiming,
+  withSpring,
   Easing,
 } from 'react-native-reanimated';
 import { useRouter } from 'expo-router';
@@ -35,12 +36,13 @@ export default function MentorMatchScreen() {
       easing: Easing.inOut(Easing.ease),
     });
 
-    // Stage 2: After hold, slide in content
+    // Stage 2: After hold, spring in content with natural deceleration
     contentReveal.value = withDelay(
       REVEAL_HOLD,
-      withTiming(1, {
-        duration: SLIDE_DURATION,
-        easing: Easing.inOut(Easing.ease),
+      withSpring(1, {
+        damping: tokens.animation.SPRING_DAMPING,
+        stiffness: 90,
+        mass: 1,
       }),
     );
   }, [headingReveal, contentReveal]);
