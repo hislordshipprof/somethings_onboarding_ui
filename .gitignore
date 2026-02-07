@@ -1,0 +1,7 @@
+# Claude Code
+.claude/
+
+# Project docs (local only)
+CLAUDE.md
+PLAN_1.md
+task_plan.md
